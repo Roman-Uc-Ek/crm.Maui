@@ -42,8 +42,9 @@ namespace Crm.Muai.ViewModels
                 nameof(CustomerEditPage),
                 parameters: new Dictionary<string, object>
             {
-                   {"ParameterRefreshAction", (Func<Customer,Task>)RefreshAddedAsync},
+                   {"ParentRefreshAction", (Func<Customer,Task>)RefreshAddedAsync},
                    {"Item", new Customer() },
+                   {"IsNewItem", true }
             });
 
 
@@ -68,11 +69,35 @@ namespace Crm.Muai.ViewModels
             await Shell.Current.GoToAsync(
                nameof(CustomerDetailPage),
                parameters: new Dictionary<string, object>
-           {
-                  // {"ParentRefreshAction", (Func<Customer,Task>)RefreshEditeAddedAsync},
+               {
+                   {"ParentRefreshAction", (Func<Customer,Task>)RefreshEditedAsync},
                    {"Item", customer},
-           });
+                   {"IsNewItem", false }
+               });
         }
-        
-    }
+        public async Task RefreshEditedAsync(Customer updatedCustomer)
+        {
+            {
+                int editedItemIndex = -1;
+                await Task.Run(() =>
+                {
+                    /*editedItemIndex = Customers
+                    .Select ((customer, index) => new { customer, index }
+                    .First(item => item.customer.Id == updatedCustomer.Id.index));*/
+                    editedItemIndex = Customers
+                    .Select((customer, index) => new { customer, index })
+                    .First(item => item.customer.Id == updatedCustomer.Id)
+                    .index;
+                });
+
+                if (editedItemIndex == -1)
+                {
+                    return;
+                }
+                Customers[editedItemIndex] = updatedCustomer;
+
+            }
+        }
+    } 
 }
+

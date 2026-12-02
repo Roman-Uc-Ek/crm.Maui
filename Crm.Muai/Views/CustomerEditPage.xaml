@@ -3,11 +3,12 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:viewmodel="clr-namespace:Crm.Muai.ViewModels"
              x:Class="Crm.Muai.Views.CustomerEditPage"
-             Title="Nuevo Contacto">
-    
+             Title="{Binding Path=CustomerEditTitle}">
+
     <ContentPage.BindingContext>
         <viewmodel:CustumerEditViewModel/>
     </ContentPage.BindingContext>
+
     <Grid
         Padding="8">
         <VerticalStackLayout
@@ -15,7 +16,7 @@
             <Label 
                 Text="Nombre del contacto"/>
             <Entry
-                Text="{Binding Path=Cust.FirstName}"
+                Text="{Binding Path=Customer.FirstName}"
                 Placeholder="P.Ej., John"
                 Margin="0,0,0,16"
                 BackgroundColor="WhiteSmoke"
@@ -23,7 +24,7 @@
             <Label 
                 Text="Apellidos del contacto"/>
             <Entry
-                Text="{Binding Path=Cust.LastName}"
+                Text="{Binding Path=Customer.LastName}"
                 Placeholder="P.Ej., Doe"
                 Margin="0,0,0,16"
                 BackgroundColor="WhiteSmoke"
@@ -31,7 +32,7 @@
             <Label 
                 Text="Correo electronico del contacto"/>
             <Entry
-                Text="{Binding Path=Cust.Email}"
+                Text="{Binding Path=Customer.Email}"
                 Placeholder="P.Ej., jdoe@example.com"
                 Margin="0,0,0,32"
                 BackgroundColor="WhiteSmoke"
